@@ -10,12 +10,6 @@ class InsufficientBalanceError(Exception):
         super().__init__(f"餘額不足：目前 {balance}，欲提領 {amount}")
 
 
-def withdraw(balance: float, amount: float) -> float:
-    if amount <= 0:
-        raise ValueError("提領金額必須大於 0")
-    if amount > balance:
-        raise InsufficientBalanceError(balance, amount)
-    return balance - amount
 
 
 def parse_int(text: str) -> int:
